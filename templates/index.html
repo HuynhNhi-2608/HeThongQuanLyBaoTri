@@ -1,12 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Trang chủ - Quản lý bảo trì{% endblock %}
+{% block title %}Trang chủ{% endblock %}
+{% block breadcrumb %}Tổng quan{% endblock %}
 {% block content %}
-<h2 class="mb-2">Hệ thống quản lý bảo trì</h2>
-<p class="text-muted">Khu vực quản lý thiết bị, phòng ban, danh mục và phiếu bảo trì.</p>
+<div class="welcome-banner mb-4"><div><div class="eyebrow-light">BẢNG ĐIỀU KHIỂN</div><h1>Chào mừng đến với MaintainHub <span>✦</span></h1><p>Theo dõi thiết bị, danh mục, phòng ban và các yêu cầu bảo trì tại một nơi.</p><a class="btn btn-light btn-sm mt-2" href="{{ url_for('baotri.them') }}"><i class="bi bi-plus-lg me-1"></i> Lập phiếu bảo trì</a></div><div class="welcome-art d-none d-md-flex"><i class="bi bi-gear-wide-connected"></i></div></div>
+<div class="section-heading mb-3"><div><h2>Truy cập nhanh</h2><p>Các chức năng quản lý thường dùng</p></div></div>
 <div class="row g-3">
-  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body"><h5>Quản lý thiết bị</h5><p>Danh sách, tìm kiếm, thêm, sửa, khóa/mở và xem lịch sử bảo trì.</p><a class="btn btn-primary" href="{{ url_for('thietbi.danh_sach') }}">Xem thiết bị</a></div></div></div>
-  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body"><h5>Phiếu bảo trì</h5><p>Lập phiếu báo hỏng, phân công, cập nhật tiến độ và kết quả.</p><a class="btn btn-primary" href="{{ url_for('baotri.danh_sach') }}">Xem phiếu</a></div></div></div>
-  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body"><h5>Danh mục thiết bị</h5><p>Quản lý nhóm máy móc và thiết bị.</p><a class="btn btn-outline-primary" href="{{ url_for('danhmuc.danh_sach') }}">Xem danh mục</a></div></div></div>
-  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body"><h5>Quản lý phòng ban</h5><p>Khai báo các phòng ban, phân xưởng sử dụng thiết bị.</p><a class="btn btn-outline-primary" href="{{ url_for('phongban.danh_sach') }}">Xem phòng ban</a></div></div></div>
+  <div class="col-md-6 col-xl-3"><a class="quick-card" href="{{ url_for('thietbi.danh_sach') }}"><span class="quick-icon tone-blue"><i class="bi bi-pc-display"></i></span><h3>Quản lý thiết bị</h3><p>Danh sách máy móc, hồ sơ, tình trạng và lịch sử bảo trì.</p><span class="quick-link">Xem thiết bị <i class="bi bi-arrow-up-right"></i></span></a></div>
+  <div class="col-md-6 col-xl-3"><a class="quick-card" href="{{ url_for('baotri.danh_sach') }}"><span class="quick-icon tone-amber"><i class="bi bi-clipboard2-pulse"></i></span><h3>Phiếu bảo trì</h3><p>Tiếp nhận sự cố, phân công và cập nhật tiến độ sửa chữa.</p><span class="quick-link">Xem phiếu <i class="bi bi-arrow-up-right"></i></span></a></div>
+  <div class="col-md-6 col-xl-3"><a class="quick-card" href="{{ url_for('danhmuc.danh_sach') }}"><span class="quick-icon tone-violet"><i class="bi bi-collection"></i></span><h3>Danh mục thiết bị</h3><p>Phân nhóm máy móc để quản lý khoa học và nhất quán.</p><span class="quick-link">Xem danh mục <i class="bi bi-arrow-up-right"></i></span></a></div>
+  <div class="col-md-6 col-xl-3"><a class="quick-card" href="{{ url_for('phongban.danh_sach') }}"><span class="quick-icon tone-emerald"><i class="bi bi-buildings"></i></span><h3>Quản lý phòng ban</h3><p>Quản lý vị trí sử dụng thiết bị theo phòng ban, phân xưởng.</p><span class="quick-link">Xem phòng ban <i class="bi bi-arrow-up-right"></i></span></a></div>
 </div>
+<div class="info-strip mt-4"><i class="bi bi-lightbulb"></i><div><strong>Mẹo sử dụng</strong><p>Bạn có thể tạo danh mục và phòng ban trước, sau đó thêm thiết bị rồi lập phiếu bảo trì khi phát sinh sự cố.</p></div></div>
 {% endblock %}

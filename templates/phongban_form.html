@@ -1,12 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}{{ 'Sửa phòng ban' if phongban else 'Thêm phòng ban' }}{% endblock %}
+{% block title %}{{ 'Sửa phòng ban' if phongban else 'Thêm phòng ban' }}{% endblock %}{% block breadcrumb %}Phòng ban / {{ 'Cập nhật' if phongban else 'Thêm mới' }}{% endblock %}
 {% block content %}
-<h2 class="mb-3">{{ 'Sửa phòng ban' if phongban else 'Thêm phòng ban' }}</h2>
-<form method="post" class="card shadow-sm p-4" style="max-width:650px"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-<label class="form-label" for="ma">Mã phòng ban <span class="text-danger">*</span></label>
-<input id="ma" name="ma" maxlength="20" class="form-control mb-3" value="{{ phongban.MaPhongBan if phongban else request.form.get('ma','') }}" {% if phongban %}readonly{% else %}required{% endif %}>
-<label class="form-label" for="ten">Tên phòng ban <span class="text-danger">*</span></label>
-<input id="ten" name="ten" maxlength="100" class="form-control mb-3" required value="{{ request.form.get('ten', phongban.TenPhongBan if phongban else '') }}" placeholder="Ví dụ: Xưởng cơ khí">
-<div class="d-flex gap-2"><button class="btn btn-success">Lưu</button><a href="{{ url_for('phongban.danh_sach') }}" class="btn btn-secondary">Hủy</a></div>
-</form>
+<div class="page-heading"><div><a class="back-link" href="{{ url_for('phongban.danh_sach') }}"><i class="bi bi-arrow-left"></i> Quản lý phòng ban</a><h1>{{ 'Cập nhật phòng ban' if phongban else 'Thêm phòng ban mới' }}</h1><p>Thông tin phòng ban hoặc phân xưởng sử dụng thiết bị.</p></div></div>
+<form method="post" class="form-layout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><section class="content-card form-card"><div class="form-section-title"><span class="form-section-icon tone-emerald"><i class="bi bi-buildings"></i></span><div><h2>Thông tin phòng ban</h2><p>Thiết lập mã và tên phòng ban</p></div></div><div class="row g-3"><div class="col-md-6"><label class="form-label" for="ma">Mã phòng ban <span class="required">*</span></label><input id="ma" name="ma" maxlength="20" class="form-control" value="{{ phongban.MaPhongBan if phongban else request.form.get('ma','') }}" {% if phongban %}readonly{% else %}required{% endif %} placeholder="Ví dụ: PB02"></div><div class="col-md-6"><label class="form-label" for="ten">Tên phòng ban <span class="required">*</span></label><input id="ten" name="ten" maxlength="100" class="form-control" value="{{ request.form.get('ten', phongban.TenPhongBan if phongban else '') }}" required placeholder="Ví dụ: Xưởng cơ khí"></div></div></section><div class="form-actions"><a href="{{ url_for('phongban.danh_sach') }}" class="btn btn-outline-secondary">Hủy</a><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-1"></i> {{ 'Lưu thay đổi' if phongban else 'Lưu phòng ban' }}</button></div></form>
 {% endblock %}
